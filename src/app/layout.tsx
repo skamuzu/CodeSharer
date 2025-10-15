@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import Image from "next/image";
+import { Geist, Geist_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -9,6 +10,10 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const outFit = Outfit({
   subsets: ["latin"],
 });
 
@@ -25,9 +30,31 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${outFit.className} antialiased flex flex-col
+      `}
+        suppressHydrationWarning
       >
-        {children}
+        <div
+          className=" min-h-screen 
+          w-full
+          lg:bg-contain 
+          bg-top 
+          bg-no-repeat 
+          bg-[url('/Hero-Background-notecode.svg')]   flex flex-col justify-center items-center overflow-x-hidden pt-20 pb-40 bg-[#824EE7]"
+        >
+          <Image
+            src={"/NoteCodeLogo.svg"}
+            width={220}
+            height={220}
+            alt="Logo"
+            className="mb-16"
+          />
+          <div className="flex flex-col gap-8 items-center sm:justify-center text-black font-semibold mb-32 p-2">
+            <p className=" text-6xl">Create & Share</p>
+            <p className=" text-7xl ">Your Code easily</p>
+          </div>
+          {children}
+        </div>
       </body>
     </html>
   );
